@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Flip-flops · Entrar a la exposición</title>
+<!-- flipflops-access-v1 -->
+<style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#121a30;color:#f4f1ea;font:18px system-ui,sans-serif;padding:32px}main{max-width:520px}small{color:#ffe05a}h1{font-size:58px;letter-spacing:-.04em;margin:20px 0}p{color:#c9d1e6;line-height:1.6}a{color:#ffe05a}button{font:inherit;color:#121a30;background:#ffe05a;border:0;border-radius:24px;padding:12px 22px;cursor:pointer}[hidden]{display:none}</style></head>
+<body><main><small>IPN · ESCOM · Práctica 7</small><h1>Flip-flops</h1><p id="message" role="status">Abriendo la exposición…</p><button id="retry" hidden>Volver a intentar</button><p><a id="enter" hidden>Entrar a la exposición</a></p></main>
+<script>
+const message=document.getElementById('message'),retry=document.getElementById('retry'),enter=document.getElementById('enter');
+async function openPresentation(){retry.hidden=true;message.textContent='Abriendo la exposición…';try{const response=await fetch('https://raw.githubusercontent.com/EmilioNoyola/v/main/destino.json?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error();const data=await response.json();if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(data.url))throw Error();enter.href=data.url;enter.hidden=false;location.replace(data.url);}catch{message.textContent='No se pudo abrir el enlace. Comprueba tu conexión e inténtalo de nuevo, o escanea el QR del expositor.';retry.hidden=false;}}
+retry.addEventListener('click',openPresentation);openPresentation();
+</script></body></html>
